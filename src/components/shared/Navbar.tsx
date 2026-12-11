@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -22,6 +21,12 @@ const navLinks = [
   { name: "Features", href: "/#features" },
   { name: "Groups", href: "/groups" },
   { name: "How it works", href: "/#how-it-works" },
+];
+
+const authLinks = [
+  { name: "My Groups", href: "/my-groups" },
+  { name: "Manage Groups", href: "/manage-groups" },
+  { name: "Add Group", href: "/add-group" },
 ];
 
 export default function Navbar() {
@@ -58,7 +63,6 @@ export default function Navbar() {
   return (
     <header className="relative w-full border-b border-gray-200 bg-white">
       <nav className="mx-auto flex h-16 max-w-[1216px] items-center justify-between px-4 sm:px-6">
-
         {/* Logo */}
         <Link
           href="/"
@@ -85,11 +89,21 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
+          {!isPending &&
+            user &&
+            authLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className="text-sm font-medium text-slate-600 transition hover:text-indigo-600"
+              >
+                {link.name}
+              </Link>
+            ))}
         </div>
 
         {/* Desktop Authentication / Profile */}
         <div className="relative hidden items-center gap-5 sm:flex">
-
           {!isPending && !user && (
             <>
               <Link
@@ -146,7 +160,6 @@ export default function Navbar() {
               {/* Profile Dropdown */}
               {profileOpen && (
                 <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-gray-200 bg-white p-2 shadow-xl">
-
                   {/* User Information */}
                   <div className="border-b border-gray-100 px-3 py-3">
                     <p className="truncate text-sm font-semibold text-gray-900">
@@ -221,7 +234,6 @@ export default function Navbar() {
           className="absolute inset-x-0 top-full z-50 border-b border-gray-200 bg-white px-4 py-4 shadow-lg sm:hidden"
         >
           <div className="flex flex-col gap-1">
-
             {/* Navigation Links */}
             {navLinks.map((link) => (
               <Link
@@ -233,6 +245,18 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
+
+            {!isPending &&
+              user &&
+              authLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-violet-50 hover:text-violet-600"
+                >
+                  {link.name}
+                </Link>
+              ))}
 
             <div className="my-2 border-t border-gray-100" />
 
