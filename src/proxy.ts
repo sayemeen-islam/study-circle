@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
-import type { NextRequest } from 'next/server'
+import type { NextRequest } from "next/server";
 import { headers } from "next/headers";
 import { auth } from "./lib/auth";
-
 
 export async function proxy(request: NextRequest) {
   // Get the current user session
@@ -20,5 +19,11 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/add-group", "/protected/:path*"],
+  matcher: [
+    "/add-group",
+    "/my-groups/:path*",
+    "/joined-groups/:path*",
+    "/manage-groups/:path*",
+    "/groups/:path*",
+  ],
 };

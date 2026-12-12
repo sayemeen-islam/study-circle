@@ -103,7 +103,7 @@ const AddGroupPage = () => {
       setSuccess("Group created successfully! 🎉 Redirecting...");
       setForm({ name: "", subject: "", imageUrl: "" });
 
-      setTimeout(() => router.push("/get-data"), 1500);
+      setTimeout(() => router.push("/groups"), 1500);
     } catch (err: unknown) {
       setError(
         err instanceof Error ? err.message : "Something went wrong."
