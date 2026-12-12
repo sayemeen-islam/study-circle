@@ -18,9 +18,8 @@ export const auth = betterAuth({
   user: {
     additionalFields: {
       role: {
-        type: ["student", "teacher"],
+        type: ["student", "teacher", "admin"],
         required: true,
-        defaultValue: "student",
         input: true,
       },
     },
@@ -30,6 +29,7 @@ export const auth = betterAuth({
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID as string,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+      mapProfileToUser: () => ({ role: "student" }),
     },
   },
 

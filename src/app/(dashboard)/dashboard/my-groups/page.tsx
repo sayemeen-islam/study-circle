@@ -192,7 +192,7 @@ const JoinedGroupsPage = () => {
 
                   <div className="mt-4 border-t border-slate-100 pt-4">
                     <Link
-                      href={`/groups/${g._id}`}
+                      href={`/dashboard/groups/${g._id}`}
                       className="flex w-full items-center justify-center rounded-lg bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-600 hover:text-white"
                     >
                       View Details

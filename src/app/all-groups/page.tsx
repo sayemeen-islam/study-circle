@@ -157,7 +157,7 @@ export default async function GroupPage() {
                       </span>
 
                       <Link
-                        href={`/groups/${g._id}`}
+                        href={`/all-groups/${g._id}`}
                         className="rounded-lg bg-indigo-50 px-3.5 py-1.5 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-600 hover:text-white"
                       >
                         View Details

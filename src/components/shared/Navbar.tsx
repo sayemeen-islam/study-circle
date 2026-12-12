@@ -18,16 +18,10 @@ import { authClient } from "@/lib/auth-client";
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "Features", href: "/#features" },
-  { name: "Groups", href: "/groups" },
-  { name: "How it works", href: "/#how-it-works" },
+  { name: "Groups", href: "/all-groups" },
 ];
 
-const authLinks = [
-  { name: "My Groups", href: "/my-groups" },
-  { name: "Manage Groups", href: "/manage-groups" },
-  { name: "Add Group", href: "/add-group" },
-];
+
 
 export default function Navbar() {
   const router = useRouter();
@@ -89,17 +83,7 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-          {!isPending &&
-            user &&
-            authLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium text-slate-600 transition hover:text-indigo-600"
-              >
-                {link.name}
-              </Link>
-            ))}
+ 
         </div>
 
         {/* Desktop Authentication / Profile */}
@@ -246,17 +230,7 @@ export default function Navbar() {
               </Link>
             ))}
 
-            {!isPending &&
-              user &&
-              authLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-violet-50 hover:text-violet-600"
-                >
-                  {link.name}
-                </Link>
-              ))}
+           
 
             <div className="my-2 border-t border-gray-100" />
 
